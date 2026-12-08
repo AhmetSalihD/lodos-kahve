@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodos Kahve</title>
+<meta name="claude:search" content="Örnek bir kahve zinciri web sitesi: sezon kampanyasıyla açılan büyük giriş, önerilen içecek kartları, kategori kutuları, kavurma hikâyesi, dokununca dolan sadakat kartı, iki şube ve paket servis bağlantıları. Koyu şarap rengi, açık pembe ve turuncu vurgulu, geniş kalın yazılı modern marka sitesi. Kafe sitesi, kahve dükkânı açılış sayfası, zincir kafe vitrini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kendinden emin, kısa, büyük zincirler gibi ama mahalleli
+   IDEA: kalkışa hazır karton bardak ve cebe giren damga kartı
+   PICTURE: şarap rengi alanda kocaman kış bardağı; aşağıda dokununca dolan damga kartı
+   COLOUR and TYPE: şarap #5a1730, pembe #f8dfe2, turuncu #ff6b2c; Archivo geniş ve kalın başlık, normal gövde
+   LAYOUT: tam genişlik renk bantları, telefonda tek kolon ve altta sabit sipariş çubuğu */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0b11);--ink:light-dark(#22101a,#f7ecef);--soft:light-dark(#6e5560,#c7aab5);--wine:#5a1730;--pink:light-dark(#f8dfe2,#3a1524);--org:#ff6b2c;--line:light-dark(#eed3d8,#4a2232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1.04;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.6vw,48px)}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(52px,7vw,100px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.promo{background:var(--org);color:#2a0d00;text-align:center;font-weight:600;font-size:15px;padding:9px 16px}
+.promo a{text-underline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.logo{font-weight:800;font-stretch:125%;font-size:26px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;color:var(--soft)}
+.nav a:hover{color:var(--ink);background:var(--pink)}
+.top .btn{min-height:42px;background:var(--wine);color:#fff}
+@media(max-width:860px){.top .btn{display:none}}
+@media(max-width:480px){.nav a{padding:10px 7px;font-size:14.5px}.logo span{display:none}}
+</style>
+<div class="promo">Kış menüsü geldi: kestaneli latte, salepli flat white. <a href="#menu">Hepsini gör</a></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="var(--wine)"/><path d="M6 12c4-4 8 4 16 0M6 17c4-4 8 4 16 0" stroke="#ff6b2c" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>lodos</span></a>
+    <nav class="nav" aria-label="Sayfa bölümleri">
+      <a href="#menu">Menü</a><a href="#kahvemiz">Kahvemiz</a><a href="#kart">Sadakat kartı</a><a href="#subeler">Şubeler</a>
+    </nav>
+    <a class="btn" href="#paket">Sipariş ver</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--wine);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(20px,4vw,60px);min-height:min(78vh,640px);padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.season{display:inline-block;background:#ffffff1f;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(46px,7.6vw,92px);margin-bottom:20px}
+.hero p{font-size:clamp(17px,1.7vw,20px);color:#f3d3db;max-width:28em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .main{background:var(--org);color:#2a0d00}
+.cta .main:hover{background:#ff8550}
+.cta .ghost{border-color:#ffffff70;color:#fff}
+.cta .ghost:hover{background:#ffffff14}
+.big{position:relative;width:100%;max-width:470px;justify-self:center;aspect-ratio:1/1.08}
+.big svg{position:absolute;inset:0;width:100%;height:100%}
+.big .flt{animation:bob 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;min-height:0}.big{max-width:330px;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="season">Kış menüsü · 31 Ocak'a kadar</span>
+      <h1>Soğuk günlere kestaneli latte</h1>
+      <p>Kendi kavurduğumuz espresso, közlenmiş kestane şurubu ve üstünde tarçın. Sıcak da olur, buzlu da.</p>
+      <div class="cta">
+        <a class="btn main" href="#menu">Kış menüsünü gör</a>
+        <a class="btn ghost" href="#subeler">Yakındaki şube</a>
+      </div>
+    </div>
+    <div class="big" aria-hidden="true">
+      <svg viewBox="0 0 400 432">
+        <circle cx="200" cy="210" r="190" fill="#ffffff" opacity=".06"/>
+        <circle cx="200" cy="210" r="140" fill="#ff6b2c" opacity=".16"/>
+        <g fill="#f8dfe2" opacity=".55"><circle cx="62" cy="90" r="5"/><circle cx="340" cy="70" r="4"/><circle cx="352" cy="300" r="6"/><circle cx="48" cy="320" r="4"/><circle cx="300" cy="140" r="3"/></g>
+        <ellipse cx="200" cy="404" rx="110" ry="16" fill="#2b0614" opacity=".55"/>
+        <g class="flt">
+          <path d="M118 118 L282 118 L262 392 Q260 404 248 404 L152 404 Q140 404 138 392 Z" fill="#fbf3f4"/>
+          <path d="M240 118 L282 118 L262 392 Q260 404 248 404 L232 404 Z" fill="#e8cfd5"/>
+          <path d="M128 218 L272 218 L264 320 L136 320 Z" fill="#ff6b2c"/>
+          <path d="M136 320 L264 320 L263 332 L137 332Z" fill="#d84f16"/>
+          <path d="M150 260 q50 -26 100 0" stroke="#5a1730" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M160 288 q40 -18 80 0" stroke="#5a1730" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <rect x="104" y="92" width="192" height="30" rx="10" fill="#ffffff"/>
+          <rect x="104" y="112" width="192" height="10" rx="4" fill="#e8cfd5"/>
+          <path d="M126 92 Q132 62 200 60 Q268 62 274 92Z" fill="#ffffff"/>
+          <rect x="228" y="70" width="26" height="8" rx="4" fill="#5a1730"/>
+        </g>
+        <g transform="translate(300 330) rotate(18)"><ellipse rx="26" ry="20" fill="#8a3d1c"/><path d="M-22 -4 Q0 -22 22 -4" fill="#b85a2c"/><ellipse cx="-6" cy="-8" rx="8" ry="4" fill="#d6874f"/></g>
+        <g transform="translate(86 250) rotate(-14)"><rect x="-6" y="-46" width="12" height="92" rx="6" fill="#b5682f"/><rect x="-3" y="-46" width="3" height="92" fill="#8a4b20"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo{background:var(--pink);color:var(--soft);font-size:13.5px;text-align:center;padding:8px 16px}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 32px;margin-bottom:26px}
+.mh p{margin:10px 0 0;color:var(--soft)}
+.tabs{display:flex;gap:6px;background:var(--pink);padding:5px;border-radius:999px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 15.5px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--wine);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--pink);border-radius:22px;padding:14px 14px 18px;display:flex;flex-direction:column}
+.card svg{width:100%;aspect-ratio:1/1;display:block;border-radius:14px;background:light-dark(#fff,#2a0f1a)}
+.card h3{font-size:18px;font-stretch:110%;margin:14px 0 4px}
+.card p{margin:0 0 12px;color:var(--soft);font-size:14.5px;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.new{font-size:12.5px;font-weight:700;background:var(--org);color:#2a0d00;border-radius:999px;padding:3px 9px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;margin-right:calc(-1*max(5vw,18px))}.card{flex:0 0 72%;scroll-snap-align:start}}
+</style>
+<div class="demo">Örnek site: Lodos Kahve hayalî bir marka; ürünler, fiyatlar ve adresler örnek.</div>
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="mh">
+      <div><h2>Önerilenler</h2><p>Bu hafta en çok sipariş edilenler.</p></div>
+      <div class="tabs" role="tablist" id="tabs"><button role="tab" data-k="ic">İçecekler</button><button role="tab" data-k="ye">Yiyecekler</button></div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{position:relative;border-radius:22px;padding:22px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;overflow:hidden;font-weight:700;font-size:19px;font-stretch:115%}
+.tile small{font-weight:500;font-size:14.5px;font-stretch:100%;opacity:.85}
+.tile:hover{filter:brightness(1.06)}
+.t1{background:var(--wine);color:#fff}.t2{background:#9cd3e0;color:#0f2d36}.t3{background:var(--org);color:#2a0d00}.t4{background:#2c2230;color:#f8dfe2}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:140px}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap tiles">
+    <a class="tile t1" href="#menu">Sıcak kahveler<small>Espresso bazlı, filtre, Türk kahvesi</small></a>
+    <a class="tile t2" href="#menu">Soğuk içecekler<small>Soğuk demleme, buzlu latte, limonata</small></a>
+    <a class="tile t3" href="#menu">Fırından<small>Her sabah 7'de taze çıkar</small></a>
+    <a class="tile t4" href="#kahvemiz">Evde kahve<small>250 g çekirdek, isteğe göre öğütülür</small></a>
+  </div>
+</section>
+
+<style>
+.story{background:var(--pink)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.story p{font-size:17.5px;max-width:32em;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 0}
+.facts div{border-top:3px solid var(--wine);padding-top:10px}
+.facts b{display:block;font-size:clamp(24px,3vw,32px);font-stretch:125%;font-weight:800;color:var(--ink)}
+.facts span{font-size:14.5px;color:var(--soft)}
+.drum{width:100%;max-width:480px;justify-self:center}
+@media(max-width:780px){.story .wrap{grid-template-columns:1fr}.drum{max-width:340px}}
+</style>
+<section class="band story" id="kahvemiz">
+  <div class="wrap">
+    <svg class="drum" viewBox="0 0 400 340" role="img" aria-label="Kavurma makinesi çizimi">
+      <rect x="30" y="300" width="340" height="14" rx="7" fill="var(--wine)" opacity=".25"/>
+      <rect x="90" y="250" width="22" height="52" fill="#3a2a30"/><rect x="290" y="250" width="22" height="52" fill="#3a2a30"/>
+      <rect x="70" y="110" width="260" height="150" rx="75" fill="var(--wine)"/>
+      <rect x="70" y="110" width="260" height="40" rx="20" fill="#7a2a45"/>
+      <circle cx="200" cy="185" r="52" fill="#2c2230"/><circle cx="200" cy="185" r="40" fill="#4a3038"/>
+      <g fill="#8a4b20"><ellipse cx="188" cy="190" rx="9" ry="6"/><ellipse cx="210" cy="178" rx="9" ry="6"/><ellipse cx="204" cy="198" rx="9" ry="6"/></g>
+      <rect x="180" y="40" width="40" height="72" fill="#ff6b2c"/><path d="M168 40 h64 l-10 -24 h-44z" fill="#ff6b2c"/>
+      <circle cx="320" cy="250" r="44" fill="#fff" opacity=".9"/><circle cx="320" cy="250" r="36" fill="#9cd3e0"/>
+      <g fill="#5a1730"><ellipse cx="306" cy="246" rx="8" ry="5"/><ellipse cx="324" cy="258" rx="8" ry="5"/><ellipse cx="332" cy="240" rx="8" ry="5"/><ellipse cx="312" cy="262" rx="8" ry="5"/></g>
+    </svg>
+    <div>
+      <h2>Kahvemizi her salı kendimiz kavuruyoruz</h2>
+      <p>Çekirdekleri küçük çiftliklerden alıp Kurtuluş'taki atölyemizde az miktarda kavuruyoruz. Bardağınıza giren kahve en fazla iki haftalık.</p>
+      <div class="facts">
+        <div><b>3</b><span>ülkeden çekirdek</span></div>
+        <div><b>14 gün</b><span>en fazla kavurma yaşı</span></div>
+        <div><b>2</b><span>şube</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.loyal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.loyal p{color:var(--soft);font-size:17px;max-width:30em}
+.stamp{background:var(--wine);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 50px -20px #5a173099;max-width:520px;width:100%;justify-self:center}
+.stamp .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px}
+.stamp .hd b{font-size:22px;font-stretch:125%}
+.stamp .hd span{color:#f3d3db;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,14px)}
+.dot{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff66;background:transparent;display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
+.dot svg{width:58%;height:58%;opacity:0;transform:scale(.4);transition:.25s}
+.dot.on{background:var(--org);border-style:solid;border-color:var(--org)}
+.dot.on svg{opacity:1;transform:scale(1)}
+.dot.free{border-color:#fff;font-weight:800;font-size:13px}
+.dot.free.on{background:#fff;color:var(--wine)}
+.stamp .ft{margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:#f3d3db;font-size:14.5px}
+.stamp button.rs{background:transparent;border:1.5px solid #ffffff70;color:#fff;border-radius:999px;min-height:40px;padding:0 16px;font:600 14px Archivo,sans-serif;cursor:pointer}
+@media(max-width:780px){.loyal .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band loyal" id="kart">
+  <div class="wrap">
+    <div>
+      <h2>Dokuz kahve içene onuncusu bizden</h2>
+      <p>Her kahvede kartına bir damga basıyoruz. Uygulama yok, üyelik yok, cüzdanında taşıyorsun. Kaybedersen kasada adını söylemen yeterli.</p>
+    </div>
+    <div class="stamp">
+      <div class="hd"><b>lodos kart</b><span id="cnt">0 / 9 damga</span></div>
+      <div class="dots" id="dots"></div>
+      <div class="ft"><span id="msg">Denemek için daireye dokun.</span><button class="rs" id="rs">Sıfırla</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#subeler{background:var(--pink)}
+.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.shop{background:var(--bg);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.shop h3{font-size:24px}
+.shop .st{font-weight:600;display:flex;align-items:center;gap:8px}
+.shop .st i{width:9px;height:9px;border-radius:50%;background:#2fbf6b;flex:none}
+.shop .st.off i{background:#e5484d}
+.shop p{margin:0;color:var(--soft)}
+.shop .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.shop .acts .btn{min-height:44px}
+.shop .go{background:var(--wine);color:#fff}
+.shop .tel{border-color:var(--line)}
+@media(max-width:720px){.shops{grid-template-columns:1fr}}
+</style>
+<section class="band" id="subeler">
+  <div class="wrap">
+    <h2>Şubeler</h2>
+    <div class="shops" id="shops"></div>
+  </div>
+</section>
+
+<style>
+.paket .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.paket p{margin:10px 0 0;color:var(--soft)}
+.apps{display:flex;flex-wrap:wrap;gap:10px}
+.apps a{border:2px solid var(--line);min-height:48px;padding:0 20px}
+.apps a:hover{border-color:var(--wine)}
+</style>
+<section class="band paket" id="paket">
+  <div class="wrap">
+    <div><h2>Evine gelsin</h2><p>Siparişi en hızlı WhatsApp'tan alıyoruz, paket servis uygulamalarında da varız.</p></div>
+    <div class="apps">
+      <a class="btn" style="background:#25d366;color:#06301a;border-color:#25d366" href="https://wa.me/905550000000">WhatsApp'tan sipariş</a>
+      <a class="btn" href="https://www.yemeksepeti.com">Yemeksepeti</a>
+      <a class="btn" href="https://getir.com">Getir</a>
+      <a class="btn" href="https://www.trendyol.com/yemek">Trendyol Yemek</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:#2c2230;color:#e7cdd5;padding:40px 0 112px}
+.foot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.foot b{display:block;color:#fff;margin-bottom:8px}
+.foot a{display:block;color:#e7cdd5;text-decoration:none;padding:3px 0}
+.foot a:hover{color:#fff}
+.foot .cp{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:18px;font-size:14px}
+@media(max-width:640px){.foot .wrap{grid-template-columns:1fr 1fr}}
+@media(min-width:861px){.foot{padding-bottom:40px}}
+.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:10px;border-radius:20px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px #2b061440}
+.bar .btn{padding:0 10px}
+.bar .a{background:var(--pink);color:var(--ink)}
+.bar .b{background:var(--wine);color:#fff}
+@media(min-width:861px){.bar{display:none}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div><b>Menü</b><a href="#menu">İçecekler</a><a href="#menu">Yiyecekler</a><a href="#kahvemiz">Evde kahve</a></div>
+    <div><b>Lodos</b><a href="#kahvemiz">Kahvemiz</a><a href="#subeler">Şubeler</a><a href="#kart">Sadakat kartı</a></div>
+    <div><b>İletişim</b><span>0555 000 00 00</span><a href="https://instagram.com">Instagram</a></div>
+    <div class="cp">© 2026 Lodos Kahve</div>
+  </div>
+</footer>
+<div class="bar">
+  <a class="btn a" href="#subeler">Şubeler</a>
+  <a class="btn b" href="#paket">Sipariş ver</a>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hot=(c,s)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="182" rx="46" ry="7" fill="#5a1730" opacity=".15"/><path d="M62 52 L138 52 L128 176 Q127 182 121 182 L79 182 Q73 182 72 176Z" fill="#fbf3f4" stroke="#e8cfd5" stroke-width="2"/><path d="M67 96 L133 96 L129 146 L71 146Z" fill="${c}"/><path d="M80 120 q20 -10 40 0" stroke="${s}" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="55" y="40" width="90" height="16" rx="6" fill="#fff" stroke="#e8cfd5" stroke-width="2"/><path d="M66 40 Q70 24 100 23 Q130 24 134 40Z" fill="#fff" stroke="#e8cfd5" stroke-width="2"/></svg>`;
+const ice=(c,s)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="182" rx="44" ry="7" fill="#5a1730" opacity=".15"/><rect x="104" y="10" width="9" height="70" rx="4" fill="${s}" transform="rotate(10 108 45)"/><path d="M60 50 L140 50 L130 176 Q129 182 123 182 L77 182 Q71 182 70 176Z" fill="#9cd3e0" opacity=".35"/><path d="M64 92 L136 92 L130 176 Q129 182 123 182 L77 182 Q71 182 70 176Z" fill="${c}"/><g fill="#fff" opacity=".75"><rect x="76" y="70" width="22" height="22" rx="4" transform="rotate(-12 87 81)"/><rect x="104" y="80" width="22" height="22" rx="4" transform="rotate(14 115 91)"/></g><rect x="56" y="44" width="88" height="10" rx="5" fill="#fff" stroke="#e8cfd5" stroke-width="2"/></svg>`;
+const food=(c,s)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="150" rx="78" ry="20" fill="#fff" stroke="#e8cfd5" stroke-width="2"/><ellipse cx="100" cy="146" rx="58" ry="13" fill="none" stroke="#f8dfe2" stroke-width="3"/><path d="M52 138 Q54 82 100 78 Q146 82 148 138Z" fill="${c}"/><path d="M60 110 q40 -16 80 0" stroke="${s}" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="${s}"><circle cx="82" cy="96" r="4"/><circle cx="112" cy="92" r="4"/><circle cx="126" cy="104" r="3"/></g></svg>`;
+const data={
+  ic:[["Kestaneli latte","Közlenmiş kestane şurubu, tarçın",145,hot,"#c47a3d","#fbe7d2",1],["Salepli flat white","Salep köpüğü, muskat",150,hot,"#e9d3b9","#a1643a",1],["Buzlu kestaneli latte","Aynı lezzet, buzla",155,ice,"#c47a3d","#ff6b2c",0],["Soğuk demleme","18 saat demlenir",140,ice,"#4a2414","#5a1730",0]],
+  ye:[["Tarçınlı çörek","Her sabah 7'de fırından",95,food,"#d99a5b","#7a3b16",0],["Kestaneli kek","Kış menüsüne özel",120,food,"#b0703c","#f8dfe2",1],["Limonlu cheesecake","Günlük yapılır",165,food,"#f6e3a8","#ff6b2c",0],["Peynirli poğaça","Sıcak servis",70,food,"#e8b46a","#fff6e0",0]]
+};
+const tabs=document.getElementById('tabs'),cards=document.getElementById('cards');
+const show=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  cards.innerHTML=data[k].map(([n,d,p,f,c,s,nw])=>`<article class="card">${f(c,s)}<h3>${esc(n)}</h3><p>${esc(d)}</p><div class="row"><span class="price">${p} TL</span>${nw?'<span class="new">Yeni</span>':''}</div></article>`).join('');
+  cards.scrollLeft=0;};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show('ic');
+
+const dots=document.getElementById('dots'),cnt=document.getElementById('cnt'),msg=document.getElementById('msg');
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+dots.innerHTML=Array.from({length:10},(_,i)=>i<9?`<button class="dot" aria-label="Damga ${i+1}">${tick}</button>`:`<button class="dot free" aria-label="Onuncu kahve bedava">Bedava</button>`).join('');
+let n=0;const all=[...dots.children];
+const paint=()=>{all.forEach((d,i)=>d.classList.toggle('on',i<n||(i===9&&n>=9)));cnt.textContent=`${Math.min(n,9)} / 9 damga`;
+  msg.textContent=n>=9?'Onuncu kahve bizden.':n===0?'Denemek için daireye dokun.':`Bedava kahveye ${9-n} damga kaldı.`;};
+dots.addEventListener('click',e=>{if(e.target.closest('.dot')&&n<9){n++;paint()}});
+document.getElementById('rs').addEventListener('click',()=>{n=0;paint()});
+
+const shops=[["Kurtuluş","Kurtuluş Cad. No: 112, Şişli","Atölye ve kavurma burada",[8,22]],["Moda","Moda Cad. No: 41, Kadıköy","Bahçeli, hafta sonu kalabalık",[9,23]]];
+const h=new Date().getHours(),f=x=>String(x).padStart(2,'0')+':00';
+document.getElementById('shops').innerHTML=shops.map(([n,a,d,[o,c]])=>{const op=h>=o&&h<c;return `<div class="shop"><h3>${esc(n)}</h3><span class="st ${op?'':'off'}"><i></i>${op?`Açık, ${f(c)}'a kadar`:`Kapalı, ${f(o)}'da açılıyor`}</span><p>${esc(a)}<br>${esc(d)}</p><div class="acts"><a class="btn go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}">Yol tarifi</a><span class="btn tel">0555 000 00 00</span></div></div>`}).join('');
+}
+</script>
+</body>
+</html>
